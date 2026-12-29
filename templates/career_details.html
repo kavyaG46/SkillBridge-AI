@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Details | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="cg-page">
+
+    <div class="cg-heading">
+        <span class="cg-tag">{{ career.category }}</span>
+
+        <h1>{{ career.name }}</h1>
+
+        <p>{{ career.description }}</p>
+    </div>
+
+    <div class="cg-detail-grid">
+
+        <div class="cg-detail-card">
+
+            <h2>Technical Skills Required</h2>
+
+            <p>Skills recommended for this career path:</p>
+
+            <div class="cg-chip-list">
+
+                {% for skill in career.skills %}
+                <span class="cg-chip">{{ skill }}</span>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="cg-detail-card">
+
+            <h2>Tools and Technologies</h2>
+
+            <p>Common tools used in this career:</p>
+
+            <div class="cg-chip-list">
+
+                {% for tool in career.tools %}
+                <span class="cg-chip">{{ tool }}</span>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cg-detail-card cg-project-card">
+
+        <h2>Suggested Practical Projects</h2>
+
+        <p>Build these projects to practise your knowledge.</p>
+
+        <div class="cg-project-list">
+
+            {% for project in career.projects %}
+
+            <div class="cg-project-item">
+                <span class="cg-project-number">
+                    {{ loop.index }}
+                </span>
+
+                <strong>{{ project }}</strong>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="cg-detail-card">
+
+        <h2>Career Preparation</h2>
+
+        <div class="cg-preparation-grid">
+
+            <div>
+                <span>01</span>
+                <h3>Learn the Fundamentals</h3>
+                <p>Understand the basic concepts of the required skills.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Practise Regularly</h3>
+                <p>Complete exercises and small practical tasks.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Build Projects</h3>
+                <p>Develop projects to demonstrate your abilities.</p>
+            </div>
+
+            <div>
+                <span>04</span>
+                <h3>Prepare for Jobs</h3>
+                <p>Work on your resume and interview preparation.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cg-select-career">
+
+        <div>
+            <h2>Interested in this career?</h2>
+            <p>Select it to continue with your skill gap analysis.</p>
+        </div>
+
+        <form action="{{ url_for('select_career') }}" method="POST">
+
+            <input type="hidden"
+                   name="career_name"
+                   value="{{ career.name }}">
+
+            <button type="submit" class="cg-primary-btn">
+                Choose This Career →
+            </button>
+
+        </form>
+
+    </div>
+
+    <a href="{{ url_for('career_recommendations') }}"
+       class="cg-back-link">
+        ← Back to Recommendations
+    </a>
+
+</section>
+
+{% endblock %}

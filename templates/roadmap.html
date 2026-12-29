@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Learning Roadmap | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="roadmap-page">
+
+    <div class="roadmap-heading">
+        <span class="cg-tag">SKILLBRIDGE AI</span>
+        <h1>My Learning Roadmap</h1>
+        <p>Follow your personalized learning journey and achieve your career goals.</p>
+    </div>
+
+    <div class="roadmap-progress-card">
+
+        <div class="progress-header">
+            <div>
+                <h3>Your Career Path</h3>
+                <p>{{ career_name or "Select your career to begin learning" }}</p>
+            </div>
+            <span class="cg-tag">PERSONALIZED</span>
+        </div>
+
+        <br>
+
+        <div class="progress-header">
+            <div>
+                <h3>Learning Progress</h3>
+                <p id="progressText">0 of {{ roadmap_steps|length }} stages completed</p>
+            </div>
+            <strong id="progressPercent">0%</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </div>
+
+    <div class="roadmap-heading">
+        <h2>Your Learning Stages</h2>
+        <p>Complete each stage to move closer to your career goal.</p>
+    </div>
+
+    {% if roadmap_steps %}
+
+        {% for step in roadmap_steps %}
+
+        <div class="roadmap-item">
+
+            <div class="roadmap-step-header">
+
+                <div>
+                    <span class="cg-tag">STAGE {{ loop.index }}</span>
+                    <h3 style="margin-top:12px;">{{ step.title }}</h3>
+                </div>
+
+                <label class="completion-label">
+                    <input type="checkbox" class="stage-checkbox">
+                    Completed
+                </label>
+
+            </div>
+
+            <div class="roadmap-meta">
+                <span>Level: {{ step.level }}</span>
+                <span>Duration: {{ step.duration }}</span>
+            </div>
+
+            <p>{{ step.description }}</p>
+
+            {% if step.topics %}
+            <div class="roadmap-detail">
+                <h4>Topics to Learn</h4>
+                <ul>
+                    {% for topic in step.topics %}
+                    <li>{{ topic }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if step.exercise %}
+            <div class="roadmap-detail">
+                <h4>Practice Exercise</h4>
+                <p>{{ step.exercise }}</p>
+            </div>
+            {% endif %}
+
+            {% if step.project %}
+            <div class="roadmap-detail">
+                <h4>Mini Project</h4>
+                <p>{{ step.project }}</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="roadmap-empty">
+            <h2>No Roadmap Available</h2>
+            <p>Select a career first to generate your personalized learning roadmap.</p>
+            <a href="{{ url_for('career') }}" class="primary-btn">
+                Explore Careers
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const checkboxes = document.querySelectorAll(".stage-checkbox");
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateProgress() {
+
+        const total = checkboxes.length;
+
+        const completed = document.querySelectorAll(
+            ".stage-checkbox:checked"
+        ).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        progressText.textContent =
+            completed + " of " + total + " stages completed";
+
+        progressPercent.textContent = percentage + "%";
+        progressFill.style.width = percentage + "%";
+    }
+
+    checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", updateProgress);
+    });
+
+    updateProgress();
+
+});
+</script>
+
+{% endblock %}
+

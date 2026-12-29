@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Comparison | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="cg-page">
+
+    <div class="cg-heading">
+        <span class="cg-tag">CAREER EXPLORER</span>
+        <h1>Compare Careers</h1>
+        <p>Understand the differences before choosing your career path.</p>
+    </div>
+
+    <div class="cg-compare-form">
+
+        <form method="POST" action="{{ url_for('career_compare') }}">
+
+            <div class="cg-compare-selects">
+
+                <div>
+                    <label for="career_one">First Career</label>
+
+                    <select name="career_one" id="career_one" required>
+
+                        <option value="">Choose first career</option>
+
+                        {% for item in careers %}
+                        <option value="{{ item.name }}"
+                            {% if first_career and first_career.name == item.name %}
+                            selected
+                            {% endif %}>
+                            {{ item.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="career_two">Second Career</label>
+
+                    <select name="career_two" id="career_two" required>
+
+                        <option value="">Choose second career</option>
+
+                        {% for item in careers %}
+                        <option value="{{ item.name }}"
+                            {% if second_career and second_career.name == item.name %}
+                            selected
+                            {% endif %}>
+                            {{ item.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="cg-primary-btn">
+                Compare Careers
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if first_career and second_career %}
+
+    <div class="cg-section-heading">
+        <h2>Comparison Results</h2>
+    </div>
+
+    {% if first_career.name == second_career.name %}
+
+        <div class="cg-empty">
+            Please choose two different careers to compare.
+        </div>
+
+    {% else %}
+
+    <div class="cg-comparison-grid">
+
+        {% for career in [first_career, second_career] %}
+
+        <div class="cg-compare-card">
+
+            <span class="cg-category">{{ career.category }}</span>
+
+            <h2>{{ career.name }}</h2>
+
+            <p>{{ career.description }}</p>
+
+            <h3>Required Skills</h3>
+
+            <div class="cg-chip-list">
+
+                {% for skill in career.skills %}
+                <span class="cg-chip">{{ skill }}</span>
+                {% endfor %}
+
+            </div>
+
+            <h3>Tools</h3>
+
+            <div class="cg-chip-list">
+
+                {% for tool in career.tools %}
+                <span class="cg-chip">{{ tool }}</span>
+                {% endfor %}
+
+            </div>
+
+            <h3>Suggested Projects</h3>
+
+            <ul class="cg-compare-projects">
+
+                {% for project in career.projects %}
+                <li>{{ project }}</li>
+                {% endfor %}
+
+            </ul>
+
+            <form action="{{ url_for('select_career') }}" method="POST">
+
+                <input type="hidden"
+                       name="career_name"
+                       value="{{ career.name }}">
+
+                <button type="submit" class="cg-primary-btn">
+                    Select This Career
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+    {% endif %}
+
+    <a href="{{ url_for('career') }}" class="cg-back-link">
+        ← Back to Career Guidance
+    </a>
+
+</section>
+
+{% endblock %}

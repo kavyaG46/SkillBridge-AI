@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Career Chatbot{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>AI Career Assistant</h1>
+
+    <p>Ask questions about careers, skills and learning.</p>
+
+    <div class="chat-box">
+
+        <div id="chat-messages">
+            <p class="bot-message">
+                Hello! Welcome to SkillBridge AI.
+                How can I help you?
+            </p>
+        </div>
+
+        <form id="chat-form">
+
+            <input type="text" id="chat-input"
+                   placeholder="Ask your question..."
+                   required>
+
+            <button type="submit" class="primary-btn">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

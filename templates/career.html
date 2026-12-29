@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Guidance | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="page-section career-page">
+
+    <div class="career-heading">
+        <p class="section-label">YOUR FUTURE STARTS HERE</p>
+        <h1>AI Career Guidance</h1>
+        <p>Choose your dream career and discover the skills you need to achieve it.</p>
+    </div>
+
+    <div class="career-form-card">
+
+        <form action="{{ url_for('career') }}" method="POST">
+
+            <label for="interest">Your Area of Interest</label>
+
+            <select name="interest" id="interest" required>
+                <option value="">Select your interest</option>
+                <option value="software development">Software Development</option>
+                <option value="artificial intelligence">AI & Data</option>
+                <option value="cybersecurity">Cybersecurity & Cloud</option>
+                <option value="design">Design & Creative Technology</option>
+                <option value="business">Business & Management</option>
+                <option value="other technology">Other Technology</option>
+            </select>
+
+            <label for="careerSearch">Search Your Dream Career</label>
+
+            <input type="text"
+                   id="careerSearch"
+                   placeholder="Search: Python Developer, Data Analyst...">
+
+            <label for="careerChoice">Select Your Career</label>
+
+            <select name="career_choice" id="careerChoice" required>
+                <option value="">Choose your career</option>
+
+                <optgroup label="Software Development">
+                    <option>Python Full Stack Developer</option>
+                    <option>Java Full Stack Developer</option>
+                    <option>Android Developer</option>
+                    <option>Frontend Developer</option>
+                    <option>Backend Developer</option>
+                    <option>Software Engineer</option>
+                </optgroup>
+
+                <optgroup label="Artificial Intelligence & Data">
+                    <option>AI/ML Engineer</option>
+                    <option>Data Analyst</option>
+                    <option>Data Scientist</option>
+                    <option>Data Engineer</option>
+                    <option>Generative AI Developer</option>
+                    <option>Prompt Engineer</option>
+                    <option>Business Intelligence Analyst</option>
+                    <option>Power BI Developer</option>
+                </optgroup>
+
+                <optgroup label="Cybersecurity & Cloud">
+                    <option>Cybersecurity Analyst</option>
+                    <option>Ethical Hacker</option>
+                    <option>Cloud Engineer</option>
+                    <option>DevOps Engineer</option>
+                    <option>Network Engineer</option>
+                    <option>Cloud Security Engineer</option>
+                </optgroup>
+
+                <optgroup label="Design & Creative Technology">
+                    <option>UI/UX Designer</option>
+                    <option>Web Designer</option>
+                    <option>Graphic Designer</option>
+                    <option>Product Designer</option>
+                    <option>3D Designer</option>
+                    <option>Game Developer</option>
+                </optgroup>
+
+                <optgroup label="Business & Management">
+                    <option>Business Analyst</option>
+                    <option>Digital Marketing Specialist</option>
+                    <option>HR Executive</option>
+                    <option>Project Manager</option>
+                    <option>Product Manager</option>
+                    <option>Financial Analyst</option>
+                    <option>Operations Analyst</option>
+                </optgroup>
+
+                <optgroup label="Other Technology Careers">
+                    <option>QA / Software Tester</option>
+                    <option>Automation Tester</option>
+                    <option>Database Administrator</option>
+                    <option>IoT Developer</option>
+                    <option>Blockchain Developer</option>
+                    <option>Technical Support Engineer</option>
+                    <option>Mobile App Developer</option>
+                    <option>Robotics Engineer</option>
+                    <option>AR/VR Developer</option>
+                    <option>ERP Consultant</option>
+                </optgroup>
+
+            </select>
+
+            <label for="skills">Your Current Skills</label>
+
+            <textarea name="skills"
+                      id="skills"
+                      placeholder="Example: HTML, CSS, Python, SQL..."
+                      required></textarea>
+
+            <button class="primary-btn" type="submit">
+                Find My Career Roadmap ✨
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("careerSearch");
+    const careerSelect = document.getElementById("careerChoice");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        Array.from(careerSelect.querySelectorAll("optgroup"))
+            .forEach(group => {
+
+                let visibleOptions = 0;
+
+                Array.from(group.children).forEach(option => {
+
+                    const matches = option.textContent
+                        .toLowerCase()
+                        .includes(searchValue);
+
+                    option.hidden = !matches;
+
+                    if (matches) visibleOptions++;
+                });
+
+                group.hidden = visibleOptions === 0;
+            });
+
+    });
+
+});
+</script>
+
+{% endblock %}
+

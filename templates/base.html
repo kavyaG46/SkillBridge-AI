@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SkillBridge AI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="site-shell">
+
+    {% if session.get('user_id') %}
+
+    <!-- LOGGED-IN SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+            <span class="logo-icon">S</span>
+            <span>SkillBridge<span class="logo-ai">AI</span></span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('career') }}">
+                <span class="menu-icon">✧</span>
+                <span>Career Guidance</span>
+            </a>
+
+            <a href="{{ url_for('skill_gap') }}">
+                <span class="menu-icon">◎</span>
+                <span>Skill Gap Analysis</span>
+            </a>
+
+            <a href="{{ url_for('roadmap') }}">
+                <span class="menu-icon">⌁</span>
+                <span>Learning Roadmap</span>
+            </a>
+
+            <a href="{{ url_for('resume') }}">
+                <span class="menu-icon">▤</span>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <a href="{{ url_for('chatbot') }}">
+                <span class="menu-icon">✧</span>
+                <span>AI Assistant</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-account">
+
+            <p class="sidebar-label">ACCOUNT</p>
+
+            <div class="sidebar-profile">
+
+                <div class="profile-avatar">
+                    {{ session.get('user_name', 'S')[0]|upper }}
+                </div>
+
+                <div class="profile-info">
+                    <strong>{{ session.get('user_name', 'Student') }}</strong>
+                    <span>Career Explorer</span>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <span class="menu-icon">↪</span>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    {% endif %}
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        {% if not session.get('user_id') %}
+
+        <!-- PUBLIC NAVBAR -->
+        <nav class="navbar">
+
+            <a href="{{ url_for('login') }}" class="logo">
+                <span class="logo-icon">S</span>
+                SkillBridge<span class="logo-ai">AI</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('login') }}">For Students</a>
+                <a href="{{ url_for('login') }}">How It Works</a>
+                <a href="{{ url_for('login') }}">About Us</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="login-link">Log in</a>
+                <a href="{{ url_for('register') }}" class="signup-btn">Sign up</a>
+            </div>
+
+        </nav>
+
+        {% endif %}
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- PAGE CONTENT -->
+        {% block content %}{% endblock %}
+
+
+        <footer class="footer">
+            © 2026 SkillBridge AI. Build your future with intelligence.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <!-- WELCOME HEADER -->
+    <div class="dashboard-welcome">
+        <div>
+            <p class="section-label">STUDENT WORKSPACE</p>
+            <h1>Welcome back, {{ name }}! 👋</h1>
+            <p>Your journey towards your dream career starts here.</p>
+        </div>
+
+        <div class="welcome-icon">✦</div>
+    </div>
+
+
+    <!-- CAREER OVERVIEW -->
+    <div class="dashboard-career-card">
+        <div>
+            <span class="dashboard-card-label">YOUR SELECTED CAREER</span>
+            <h2>{{ career_name or "Career not selected yet" }}</h2>
+            <p>
+                {% if career_name %}
+                    Your personalized learning journey is ready.
+                {% else %}
+                    Choose your dream career to get started.
+                {% endif %}
+            </p>
+        </div>
+
+        <a href="{{ url_for('career') }}" class="dashboard-action">
+            {% if career_name %}Explore Career{% else %}Choose Career{% endif %}
+            →
+        </a>
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">◎</div>
+            <p>Learning Progress</p>
+            <h2>{{ progress|default(0) }}%</h2>
+            <span>Overall completion</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">✧</div>
+            <p>Skills Identified</p>
+            <h2>{{ skills_count|default(0) }}</h2>
+            <span>Your current skills</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon pink">▤</div>
+            <p>Learning Stages</p>
+            <h2>{{ total_stages|default(0) }}</h2>
+            <span>Stages in your roadmap</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Completed Stages</p>
+            <h2>{{ completed_stages|default(0) }}</h2>
+            <span>Your achievements</span>
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS AND QUICK ACCESS -->
+    <div class="dashboard-main-grid">
+
+        <div class="dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Learning Progress</h2>
+                    <p>Track your career development.</p>
+                </div>
+                <span class="panel-icon">◈</span>
+            </div>
+
+            <div class="dashboard-progress">
+                <div class="progress-circle"
+                     style="--progress: {{ progress|default(0) }}%;">
+                    <div class="progress-circle-inner">
+                        <strong>{{ progress|default(0) }}%</strong>
+                        <span>Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="progress-description">
+                You have completed {{ completed_stages|default(0) }}
+                out of {{ total_stages|default(0) }} learning stages.
+            </p>
+
+            <a href="{{ url_for('roadmap') }}" class="panel-link">
+                Continue Learning →
+            </a>
+        </div>
+
+
+        <div class="dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Explore your career development tools.</p>
+                </div>
+            </div>
+
+            <div class="quick-access-list">
+
+                <a href="{{ url_for('career') }}" class="quick-access-item">
+                    <span class="quick-icon">✧</span>
+                    <div>
+                        <strong>Career Guidance</strong>
+                        <small>Discover your career path</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('skill_gap') }}" class="quick-access-item">
+                    <span class="quick-icon">◎</span>
+                    <div>
+                        <strong>Skill Gap Analysis</strong>
+                        <small>Identify skills to improve</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('roadmap') }}" class="quick-access-item">
+                    <span class="quick-icon">⌁</span>
+                    <div>
+                        <strong>Learning Roadmap</strong>
+                        <small>Follow your learning stages</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('resume') }}" class="quick-access-item">
+                    <span class="quick-icon">▤</span>
+                    <div>
+                        <strong>Resume Analyzer</strong>
+                        <small>Improve your resume</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- CAREER DEVELOPMENT -->
+    <div class="dashboard-bottom-grid">
+
+        <div class="dashboard-panel">
+            <h2>Career Development</h2>
+            <p>Build the skills needed for your dream job.</p>
+
+            <div class="development-item">
+                <span>01</span>
+                <div>
+                    <strong>Choose Your Career</strong>
+                    <small>Identify your professional goal.</small>
+                </div>
+            </div>
+
+            <div class="development-item">
+                <span>02</span>
+                <div>
+                    <strong>Analyze Your Skills</strong>
+                    <small>Understand your strengths and gaps.</small>
+                </div>
+            </div>
+
+            <div class="development-item">
+                <span>03</span>
+                <div>
+                    <strong>Follow Your Roadmap</strong>
+                    <small>Learn and complete practical projects.</small>
+                </div>
+            </div>
+
+            <div class="development-item">
+                <span>04</span>
+                <div>
+                    <strong>Become Job Ready</strong>
+                    <small>Prepare your resume and interviews.</small>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="dashboard-motivation">
+            <span class="motivation-star">✦</span>
+            <h2>Your future is built one skill at a time.</h2>
+            <p>
+                Keep learning, practice consistently and turn
+                your career goals into reality.
+            </p>
+            <a href="{{ url_for('roadmap') }}">
+                Start Learning →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+

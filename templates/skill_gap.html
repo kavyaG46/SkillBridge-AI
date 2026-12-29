@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Skill Gap Analyzer{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>Skill Gap Analyzer</h1>
+
+    <p>Compare your current skills with your target career.</p>
+
+    <form>
+
+        <label>Target Career</label>
+
+        <select name="career">
+            <option>Python Full Stack Developer</option>
+            <option>Data Analyst</option>
+            <option>AI Developer</option>
+            <option>Frontend Developer</option>
+        </select>
+
+        <label>Your Current Skills</label>
+
+        <textarea name="skills"
+                  placeholder="Enter your current skills"></textarea>
+
+        <button type="button" class="primary-btn"
+                onclick="alert('Skill gap analysis will be connected in the next stage.')">
+            Analyze Skill Gap
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Resume Analyzer | SkillBridge AI{% endblock %}
+
+{% block content %}
+
+<section class="resume-page">
+
+    <div class="resume-heading">
+        <p class="section-label">SMART CAREER TOOLS</p>
+        <h1>AI Resume Analyzer</h1>
+        <p>Upload your resume and discover how to improve your career profile.</p>
+    </div>
+
+    <div class="resume-upload-box">
+
+        <div class="upload-icon">📄</div>
+
+        <h2>Upload Your Resume</h2>
+
+        <p>Choose your PDF or DOCX resume (Maximum 10 MB).</p>
+
+        <form method="POST"
+              action="{{ url_for('resume') }}"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="resume"
+                   accept=".pdf,.docx"
+                   required>
+
+            <button type="submit" class="primary-btn">
+                ✨ Analyze My Resume
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if results %}
+
+    <div class="analysis-results">
+
+        <h2>Resume Analysis Results</h2>
+
+        <p class="result-filename">
+            File: {{ filename }}
+        </p>
+
+        <div class="score-card">
+
+            <p>Resume Score</p>
+
+            <div class="score-number">
+                {{ results.score }}<span>/100</span>
+            </div>
+
+            <div class="score-track">
+               <div class="score-track">
+    <div class="score-fill"
+         style="width: {{ results.score }}%;">
+        </div>
+    </div>
+            </div>
+
+            <p>
+                {% if results.score >= 80 %}
+                    Excellent basic resume completeness!
+                {% elif results.score >= 60 %}
+                    Good start! There is room for improvement.
+                {% elif results.score >= 40 %}
+                    Your resume needs some improvements.
+                {% else %}
+                    Your resume needs more information.
+                {% endif %}
+            </p>
+
+        </div>
+
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <h3>Contact Information</h3>
+                <p>{{ results.email }}</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Word Count</h3>
+                <p>{{ results.word_count }} words</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Education</h3>
+                <p>{{ "Detected" if results.education else "Not detected" }}</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Projects</h3>
+                <p>{{ "Detected" if results.projects else "Not detected" }}</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Experience</h3>
+                <p>{{ "Detected" if results.experience else "Not detected" }}</p>
+            </div>
+
+        </div>
+
+
+        <div class="result-card full-card">
+
+            <h3>✓ Skills Detected</h3>
+
+            <div class="skill-tags">
+
+                {% for skill in results.skills %}
+                    <span class="skill-tag">{{ skill }}</span>
+                {% else %}
+                    <p>No matching skills detected.</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-card full-card">
+
+            <h3>✧ Recommended Skills to Consider</h3>
+
+            <p class="result-note">
+                These are suggested skills to consider learning,
+                not skills confirmed to be missing from your experience.
+            </p>
+
+            <div class="skill-tags">
+
+                {% for skill in results.missing_skills %}
+                    <span class="missing-tag">{{ skill }}</span>
+                {% else %}
+                    <p>All listed recommendation skills were detected!</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-card full-card">
+
+            <h3>💡 Improvement Suggestions</h3>
+
+            <ul class="suggestion-list">
+
+                {% for suggestion in results.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <button class="primary-btn"
+                onclick="window.print()">
+            Print Analysis Report
+        </button>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
