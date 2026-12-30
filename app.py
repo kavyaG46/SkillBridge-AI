@@ -93,6 +93,10 @@ class CareerSelection(db.Model):
         nullable=False
     )
     career_name = db.Column(db.String(150), nullable=False)
+   
+# Create database tables
+with app.app_context():
+    db.create_all()
 
 
 # ==========================================
